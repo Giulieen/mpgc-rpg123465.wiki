@@ -110,9 +110,19 @@ dall'astrazione del catalogo e non dal fatto che le domande stiano in un JSON.
   `AVVENTURA` restano in italiano perché con quel nome compaiono nei profili
   che ne derivano e nel catalogo `questions.json`, che associa ogni risposta al
   proprio tratto. La convenzione è annotata in `ProfileTrait`.
+- **Nomi dei test in italiano.** È l'unica altra eccezione, ed è voluta: un
+  test si chiama `salvareDopoUnCheckpointScriveLoStatoDIngresso` perché il suo
+  nome *è* la specifica che verifica, e va letto come una frase. Le variabili
+  al loro interno restano in inglese come ovunque.
 - **Javadoc che spiega il perché.** I commenti non ripetono la firma del
   metodo: motivano la scelta, così una modifica futura sa cosa non deve
   rompere.
+- **Documentazione controllata dal build.** Il task `javadoc` gira con
+  `-Xdoclint:all,-missing`: i tag presenti devono essere corretti e completi,
+  e un `@param` che non corrisponde al parametro fa rumore. Non viene invece
+  preteso un commento su ogni membro pubblico, perché documentare costanti
+  come `UP` e `DOWN` aggiungerebbe righe che ripetono il nome senza spiegare
+  nulla — il commento inutile che il Clean Code invita a evitare.
 - **Validazione nei costruttori.** Gli oggetti non esistono in uno stato non
   valido: parametri nulli o fuori intervallo sollevano
   `IllegalArgumentException` alla costruzione.

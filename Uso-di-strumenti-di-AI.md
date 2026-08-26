@@ -58,6 +58,13 @@ d'esame e con gli argomenti del corso. Le correzioni concordate:
 
 - rimozione di venticinque `import` ridondanti o inutilizzati e di quattro
   regole CSS non più applicate ad alcun elemento;
+- **riallineamento alla convenzione sui nomi**: gli identificatori rimasti in
+  italiano — nella classe di caricamento del catalogo, in `MindState`, in
+  `GameSave` e nelle variabili locali di alcuni test — sono stati riportati in
+  inglese, come impone la convenzione annotata in `ProfileTrait`;
+- **completamento dei Javadoc incompleti**: i metodi che avevano un commento
+  ma non i tag `@param` o `@return` sono stati completati, e la regola è ora
+  applicata dal build;
 - prima stesura delle pagine di questa Wiki, a partire dal codice esistente.
 
 Ogni modifica è stata verificata ricompilando il progetto ed eseguendo la
