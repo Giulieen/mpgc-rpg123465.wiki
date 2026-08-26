@@ -36,8 +36,14 @@ d'esame e con gli argomenti del corso. Le correzioni concordate:
 - **riorganizzazione dei package** secondo i livelli `model`, `controller`,
   `view`, `persistence`, `audio`: prima le classi JavaFX e le classi di
   dominio convivevano nello stesso package di ciascun piano;
-- allineamento delle dichiarazioni `package` alla cartella `topi`, rimaste
+- allineamento delle dichiarazioni `package` alle cartelle dei piani, rimaste
   indietro rispetto allo spostamento dei file;
+- **traduzione in inglese dei nomi dei package e delle classi dei piani**
+  (`topi` → `rats`, `buio` → `darkness`, `altezze` → `heights`, e le classi
+  `Altezze*` e `BuioFloor` di conseguenza), per chiudere l'ultima eccezione
+  alla convenzione sui nomi. I testi mostrati al giocatore, le chiavi dei
+  record e le categorie del catalogo restano invariati: sono stringhe, non
+  identificatori;
 - **rimozione dei percorsi delle immagini dal dominio**: `ProfilePortraits`
   nel package `view`, così `PlayerProfile` non conosce più le risorse grafiche;
 - **riscrittura di `FloorSceneFactory`** come elenco di abbinamenti

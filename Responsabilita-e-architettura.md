@@ -47,21 +47,24 @@ riscriverebbe i 31 file di `view` e riuserebbe gli altri 53.
   `SceneOutcome`, come si prosegue.
 - **Controller** — `controller`: `GameController` per la partita, più un
   controller per piano (`RatMazeController`, `DarkRoomController`,
-  `AltezzeController`). Traducono i gesti del giocatore in cambiamenti del
+  `HeightsController`). Traducono i gesti del giocatore in cambiamenti del
   modello.
 
 Le dipendenze puntano tutte nella stessa direzione, e si possono verificare
 guardando gli `import`:
 
 ```text
-view  ──►  controller  ──►  persistence  ──►  model
-  │             │                              ▲
-  └─────────────┴──────────────────────────────┘
+  view          ──►  controller, persistence, model, audio     usa JavaFX
+  controller    ──►  persistence, model                        niente JavaFX
+  persistence   ──►  model                                     niente JavaFX
+  model         ──►  (nulla del progetto)                      niente JavaFX
+  audio         ──►  (nulla del progetto)                      usa JavaFX
 ```
 
-`model` non importa nulla del progetto al di fuori di sé stesso; `persistence`
-conosce il modello ma non la grafica; `controller` non contiene una sola riga di
-JavaFX.
+Si legge dal basso: `model` non importa nessun altro package del progetto,
+`persistence` conosce solo il modello, `controller` non contiene una sola riga
+di JavaFX, e la grafica sta tutta sopra. Nessuna freccia punta all'indietro:
+non ci sono dipendenze circolari.
 
 La navigazione fra schermate è isolata in `Navigator`: è l'unico punto che
 conosce l'ordine delle schermate e che costruisce le implementazioni concrete

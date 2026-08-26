@@ -29,7 +29,7 @@ dilemma e la prova — e `SceneFlow` le incatena da sé.
 Floor quartoPiano = new Floor(4, "Gli Specchi", MirrorFloors.specchi());
 
 // in FloorSceneFactory.registerFloors()
-register(MirrorHall.class, hall -> List.of(new MirrorHallScene(hall, controller, ...)));
+register(MirrorHall.class, hall -> List.of(new MirrorHallScene(hall, controller)));
 ```
 
 `FloorSceneFactory` tiene un elenco di abbinamenti contenuto → scene invece di
@@ -72,8 +72,8 @@ sola `import javafx`**.
 Restano indipendenti dal toolkit grafico il dominio, il motore, il controller,
 la persistenza, il catalogo delle domande e — soprattutto — le regole delle tre
 prove: `RatMazeController`, `CombinationLockState`, `BridgeRoute`,
-`ArrowChallenge`. Una versione web o mobile riscriverebbe i 29 file della vista
-e riuserebbe gli altri 54 così come sono.
+`ArrowChallenge`. Una versione web o mobile riscriverebbe i 31 file della
+vista e riuserebbe gli altri 53 così come sono.
 
 I due confini da rispettare, se si aggiunge codice, sono:
 
