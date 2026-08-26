@@ -1,0 +1,42 @@
+# Tower of Self
+
+RPG psicologico a piani, scritto in Java con JavaFX.
+
+Il giocatore sale una Torre. Ogni piano è una prova diversa — riflessi, memoria,
+equilibrio — e fra una prova e l'altra deve rispondere a dei dilemmi
+"Preferiresti" che non hanno una risposta giusta. Le prove misurano le sue
+abilità, le domande misurano lui: dalle risposte emerge alla fine uno di sette
+profili.
+
+## Indice della documentazione
+
+| Pagina | Contenuto |
+| --- | --- |
+| [Funzionalità implementate](Funzionalita-implementate) | Cosa fa il gioco, piano per piano |
+| [Responsabilità e architettura](Responsabilita-e-architettura) | Come è diviso il sistema e perché |
+| [Classi e interfacce](Classi-e-interfacce) | Elenco completo con la responsabilità di ciascuna |
+| [Organizzazione dei dati e persistenza](Organizzazione-dei-dati-e-persistenza) | Cosa si salva, dove e in che formato |
+| [Estendere il gioco](Estendere-il-gioco) | I punti previsti per aggiungere funzionalità |
+| [Uso di strumenti di AI](Uso-di-strumenti-di-AI) | Dichiarazione dettagliata |
+
+## Come eseguire
+
+```bash
+./gradlew build
+./gradlew run
+```
+
+Su Windows `gradlew.bat` al posto di `./gradlew`. Serve Java 25: se manca,
+Gradle lo scarica da sé alla prima compilazione grazie al
+foojay-resolver dichiarato in `settings.gradle`.
+
+## Numeri del progetto
+
+| | |
+| --- | --- |
+| Classi e interfacce (`src/main`) | 84 |
+| Classi di prova (`src/test`) | 28 |
+| Test automatici | 291, tutti verdi |
+| Classi indipendenti da JavaFX | 55 su 84 |
+| Piani della Torre | 3 |
+| Profili raggiungibili | 7 |
