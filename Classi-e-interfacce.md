@@ -10,62 +10,46 @@ dei metodi di test, scritti come frasi.
 
 ## L'albero dei package
 
+La forma delle cartelle è la forma dell'architettura: ogni package dipende
+solo da quelli che gli stanno sotto.
+
 ```text
 it.unicam.cs.mpgc.rpg123465
 │
-├── MainApp                         avvio: finestra, icona, suoni, navigatore
+├── MainApp                      l'avvio: finestra, icona, suoni, Navigator
 │
-├── model/                          il mondo di gioco e le sue regole
-│   ├── Tower, Floor, FloorContent, FloorAttempts
-│   ├── GameCharacter, Player
-│   ├── MindState, ProfileTrait, PlayerProfile
-│   ├── GameEngine, GameFactory
-│   │
-│   ├── dilemma/                    i dilemmi "Preferiresti"
-│   │   └── Dilemma, DilemmaOption, DilemmaSequence,
-│   │       QuestionRepository, QuestionCatalogException
-│   │
-│   └── floors/                     le regole delle prove, un package per piano
-│       ├── rats/                   Piano I — I Topi
-│       │   └── RatFloors, FearEncounter, FearChoice,
-│       │       RatMaze, Rat, GridPosition, Direction
-│       ├── darkness/               Piano II — Il Buio
-│       │   └── DarknessFloors, DarkRoom, CombinationLockState
-│       └── heights/                Piano III — Le Altezze
-│           └── HeightsFloors, HeightsConfig, AltitudeCrossing,
-│               BridgeRoute, BridgeType, BridgeSpec,
-│               ArrowChallenge, ArrowDirection, LevelState
+├── model                  (11)  il mondo di gioco e le sue regole
+│   ├── dilemma             (5)  i dilemmi “Preferiresti”
+│   └── floors                   le regole delle prove, un package per piano
+│       ├── rats            (7)  Piano I — I Topi
+│       ├── darkness        (3)  Piano II — Il Buio
+│       └── heights         (9)  Piano III — Le Altezze
 │
-├── controller/                     il tramite fra vista e modello
-│   └── GameController, OperationResult, RatMazeController,
-│       DarkRoomController, HeightsController
+├── controller              (5)  il tramite fra la vista e il modello
 │
-├── view/                           tutto ciò che si vede (JavaFX)
-│   ├── Navigator, FloorScene, FloorSceneFactory, SceneFlow,
-│   │   SceneOutcome, WindowFrame, HeaderBar, ProfilePortraits
-│   │
-│   ├── screens/                    le schermate fuori dai piani
-│   │   └── StartMenu, IntroScreen, ProfileGalleryScreen,
-│   │       ProfileResultScreen
-│   │
-│   ├── components/                 elementi grafici riutilizzabili
-│   │   └── CountdownClock, DilemmaPrompt, ResultOverlay, TrialStats,
-│   │       CloseupOverlay, RoomLighting, FogOverlay, ScreenShake,
-│   │       ScrollingBackground, SceneFx
-│   │
-│   └── floors/                     le scene dei piani
-│       ├── rats/                   RatMazeScene, FearEncounterScreen, MazeSprites
-│       ├── darkness/               DarkRoomScene, CombinationLockView, DarkRoomWalls
-│       └── heights/                HeightsScene, HeightsHud, BridgeBeacons
+├── view                    (8)  tutto ciò che si vede (JavaFX)
+│   ├── screens             (4)  le schermate fuori dai piani
+│   ├── components         (10)  elementi grafici riutilizzabili
+│   └── floors                   le scene dei piani, una cartella per piano
+│       ├── rats            (3)  il dilemma, il labirinto, le immagini
+│       ├── darkness        (3)  la stanza, la serratura, le pareti
+│       └── heights         (3)  la traversata, il punteggio, i fari
 │
-├── persistence/                    ciò che sopravvive alla chiusura
-│   ├── save/                       SaveManager, FileSaveManager, GameSave
-│   ├── record/                     RecordStore, FileRecordStore, TrialRecord
-│   ├── player/                     PlayerRegistry, FilePlayerRegistry
-│   └── question/                   JsonQuestionRepository, BackgroundQuestionCatalog
+├── persistence                  ciò che sopravvive alla chiusura
+│   ├── save                (3)  la partita in corso
+│   ├── record              (3)  i migliori risultati
+│   ├── player              (2)  i nomi già usati
+│   └── question            (2)  il catalogo dei dilemmi
 │
-└── audio/                          Sound, SoundCue
+└── audio                   (2)  musiche in loop ed effetti sonori
 ```
+
+Fra parentesi il numero di classi del package, senza contare i sottopackage:
+in tutto 84, di cui 31 nella vista. `floors` e `persistence` non ne hanno di
+proprie, raccolgono soltanto i package figli.
+
+I nomi delle singole classi non compaiono qui ma nelle tabelle che seguono,
+una per package: l'albero mostra la struttura, le tabelle le responsabilità.
 
 I nomi dei piani mostrati al giocatore restano in italiano — *I Topi*, *Il
 Buio*, *Le Altezze* — ma sono testi, non identificatori: vivono nelle stringhe
