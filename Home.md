@@ -8,6 +8,12 @@ equilibrio — e fra una prova e l'altra deve rispondere a dei dilemmi
 abilità, le domande misurano lui: dalle risposte emerge alla fine uno di sette
 profili.
 
+Questa è la **prima release**: tre piani giocabili, sette profili
+raggiungibili. È una demo della Torre immaginata, e per questo la schermata
+finale mostra la *direzione* che il profilo sta prendendo anziché un verdetto.
+L'ambito è descritto in
+[Funzionalità implementate](Funzionalita-implementate).
+
 ## Indice della documentazione
 
 | Pagina | Contenuto |

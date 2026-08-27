@@ -1,5 +1,22 @@
 # Funzionalità implementate
 
+## L'ambito di questa versione
+
+Tower of Self è qui alla sua **prima release**: tre piani, otto dilemmi, sette
+profili raggiungibili, salvataggio e record. Tutto ciò che è elencato in questa
+pagina funziona — non è un prototipo lasciato a metà — ma è dichiaratamente una
+**demo** della Torre immaginata, che di piani ne prevede di più.
+
+Da qui discende una scelta che si vede giocando: la schermata finale non
+annuncia un verdetto. Dice *"il tuo profilo sta andando verso"* e invita a
+completare la Torre. Con otto dilemmi il profilo è una **direzione**, non una
+diagnosi: più piani porterebbero più risposte e quindi una lettura più netta.
+Presentarlo come definitivo sarebbe disonesto verso il giocatore, e il gioco
+infatti non lo fa.
+
+I punti previsti per aggiungere piani, prove e dilemmi — senza modificare il
+codice esistente — sono descritti in [Estendere il gioco](Estendere-il-gioco).
+
 ## Il giro di una partita
 
 1. **Menu iniziale** — nuova partita o ripresa di quella salvata. Il nome del
@@ -10,7 +27,8 @@
 3. **Galleria dei profili** — i sette esiti possibili, mostrati prima di
    cominciare: il giocatore sa fin dall'inizio che le risposte contano.
 4. **I tre piani**, ognuno con il proprio dilemma e la propria prova.
-5. **Schermata finale** — il profilo emerso dalle risposte date.
+5. **Schermata finale** — la direzione verso cui il profilo del
+   giocatore si sta orientando, con l'invito a completare la Torre.
 
 ## I piani della Torre
 
@@ -53,7 +71,8 @@ Record conservato: **punteggio** (`altezze.punteggio`, vince il più alto).
   caso e senza ripetizioni dal catalogo, divisi per categoria. Ogni risposta è
   associata a un tratto nascosto — Coraggio, Curiosità o Avventura — che il
   giocatore non vede.
-- **Profilo finale.** Dai conteggi dei tre tratti nasce uno dei sette profili:
+- **Il profilo che emerge.** Dai conteggi dei tre tratti nasce uno dei sette
+  profili:
   tre "puri" (Coraggioso, Curioso, Avventuriero), tre "misti" (Esploratore,
   Risoluto, Visionario) e uno di equilibrio (Imprevedibile). Le difficoltà
   della prova non influiscono: sbagliare una combinazione non dice nulla su
