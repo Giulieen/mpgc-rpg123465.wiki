@@ -6,8 +6,9 @@ per farlo.
 
 ## Aggiungere un piano alla Torre
 
-Servono tre passaggi, e nessuno tocca il codice esistente dei piani già
-presenti.
+Servono tre passaggi. I primi due aggiungono file nuovi; il terzo aggiunge due
+righe ai due punti di registrazione previsti, senza modificare il codice dei
+piani già presenti né quello che li mostra.
 
 **1. Il contenuto.** Un record che implementa `FloorContent`, nel proprio
 sottopackage di `model.floors`:
@@ -26,7 +27,7 @@ dilemma e la prova — e `SceneFlow` le incatena da sé.
 
 ```java
 // in GameFactory.createTower()
-Floor quartoPiano = new Floor(4, "Gli Specchi", MirrorFloors.specchi());
+Floor fourthFloor = new Floor(4, "Gli Specchi", MirrorFloors.mirrorHall());
 
 // in FloorSceneFactory.registerFloors()
 register(MirrorHall.class, hall -> List.of(new MirrorHallScene(hall, controller)));
@@ -41,8 +42,9 @@ funziona senza modifiche, perché nessuno di questi conosce i piani concreti.
 ## Aggiungere dilemmi o una categoria
 
 Basta il file `questions.json`: una nuova voce nell'array di una categoria
-esistente, o una categoria nuova, che il piano richiederà per nome. Nessuna
-ricompilazione della logica.
+esistente, o una categoria nuova, che il piano richiederà per nome. Il codice
+non cambia: serve solo rigenerare le risorse, cosa che `./gradlew build` fa da
+sé, perché il catalogo viene letto dal classpath.
 
 ## Cambiare il modo in cui si conservano i dati
 
@@ -55,8 +57,8 @@ private final PlayerRegistry players = new FilePlayerRegistry(PLAYERS_PATH);
 ```
 
 Passare a un database o a un servizio remoto significa scrivere
-`SqlRecordStore implements RecordStore` e cambiare quella riga. Nient'altro nel
-gioco sa dove finiscano i dati. Lo stesso vale per `SaveManager` e per
+`SqlRecordStore implements RecordStore` e cambiare quella riga: i percorsi dei
+file sono dichiarati solo qui, e il resto del gioco vede le interfacce. Lo stesso vale per `SaveManager` e per
 `QuestionRepository`.
 
 Che la sostituzione funzioni davvero non è un'ipotesi: nei test
@@ -73,7 +75,9 @@ Restano indipendenti dal toolkit grafico il dominio, il motore, il controller,
 la persistenza, il catalogo delle domande e — soprattutto — le regole delle tre
 prove: `RatMazeController`, `CombinationLockState`, `BridgeRoute`,
 `ArrowChallenge`. Una versione web o mobile riscriverebbe i 31 file della
-vista e riuserebbe gli altri 53 così come sono.
+vista e riuserebbe gli altri 53 così come sono. I due numeri contano insiemi
+diversi — 53 le classi fuori da `view`, 55 quelle senza JavaFX — come spiegato
+in [Responsabilità e architettura](Responsabilita-e-architettura).
 
 I due confini da rispettare, se si aggiunge codice, sono:
 

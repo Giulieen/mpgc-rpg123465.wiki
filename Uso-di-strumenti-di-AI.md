@@ -53,13 +53,19 @@ d'esame e con gli argomenti del corso. Le correzioni concordate:
 - **rimozione dei percorsi delle immagini dal dominio**: `ProfilePortraits`
   nel package `view`, così `PlayerProfile` non conosce più le risorse grafiche;
 - **riscrittura di `FloorSceneFactory`** come elenco di abbinamenti
-  contenuto → scene, al posto della catena di `instanceof`.
+  contenuto → scene, al posto della catena di `instanceof`;
+- **nomi delle cartelle delle risorse in inglese** (`images/profili` →
+  `images/profiles`, le cartelle del Piano I divise per contenuto in `tiles`,
+  `player` e `rats`), con i percorsi aggiornati nel codice e nei test;
+- **rimozione di due costanti mai raggiunte** dall'enum `LevelState`.
 
 **Argomenti del corso**
 
-- `equals`, `hashCode` e `toString` su `MindState` e `GameSave`, con otto test
-  che verificano il contratto descritto a lezione — riflessività, simmetria,
-  transitività, coerenza fra i due metodi, confronto con `null`;
+- `equals`, `hashCode` e `toString` su `MindState` e `GameSave`. Il contratto
+  descritto a lezione — riflessività, simmetria, transitività, coerenza fra
+  `equals` e `hashCode`, confronto con `null` — è verificato da otto test in
+  `MindStateTest`; su `GameSave` i due metodi sono esercitati indirettamente
+  dai test del salvataggio;
 - **Stream** al posto dei cicli di accumulo in `FilePlayerRegistry.load()` e
   nel controllo dei null di `DilemmaSequence`;
 - **`BackgroundQuestionCatalog`**: lettura del catalogo delle domande su un
@@ -77,7 +83,15 @@ d'esame e con gli argomenti del corso. Le correzioni concordate:
 - **completamento dei Javadoc incompleti**: i metodi che avevano un commento
   ma non i tag `@param` o `@return` sono stati completati, e la regola è ora
   applicata dal build;
-- prima stesura delle pagine di questa Wiki, a partire dal codice esistente.
+- **verifica delle licenze degli asset**: la voce degli sprite dei topi
+  riportava nome, autore e URL errati, corretti sulla pagina dell'autore, che
+  richiede esplicitamente la citazione;
+- **dichiarazione dell'ambito della release** nel README e nella Wiki: la
+  documentazione presentava il profilo finale come definitivo, mentre il gioco
+  lo mostra come una tendenza;
+- prima stesura delle pagine di questa Wiki, a partire dal codice esistente, e
+  loro revisione finale contro il codice: numeri, nomi di metodi e affermazioni
+  tecniche sono stati verificati uno per uno.
 
 Ogni modifica è stata verificata ricompilando il progetto ed eseguendo la
 suite di test, rimasta verde (**291 test**).
@@ -85,10 +99,14 @@ suite di test, rimasta verde (**291 test**).
 ## Cosa non è stato delegato
 
 L'ideazione del gioco — i piani, le meccaniche, i dilemmi, i profili e i testi
-narrativi — e le scelte di progettazione sono state svolte in autonomia; gli
-strumenti di AI hanno avuto un ruolo di supporto alla realizzazione e di
-revisione. La cronologia dei commit ne documenta i passaggi.
+narrativi — è stata svolta in autonomia. Sulle scelte di progettazione lo
+strumento ha proposto alternative e sollevato obiezioni, ma la valutazione, la
+scelta fra le alternative, l'integrazione nel codice e la verifica finale sono
+state fatte da me: una proposta è entrata nel progetto solo dopo essere stata
+compresa e provata. La cronologia dei commit ne documenta i passaggi.
 
 La grafica e l'audio non sono generati da strumenti di AI: provengono da
-raccolte di asset di terze parti, elaborate per il gioco. Fonti e licenze sono
+raccolte di asset di terze parti, elaborate per il gioco. L'unica eccezione è
+l'immagine del cancello, rielaborata con ChatGPT a partire da una fotografia di
+Pixabay, come indicato nei crediti. Fonti e licenze sono
 elencate in [CREDITS.md](https://github.com/Giulieen/mpgc-rpg123465/blob/main/CREDITS.md).

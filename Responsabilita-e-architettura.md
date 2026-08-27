@@ -33,9 +33,16 @@ serratura senza sapere come appare, `BridgeRoute` e `ArrowChallenge` conoscono
 la traversata senza sapere che esiste uno schermo.
 
 Questo è il motivo per cui le regole della prova dei Topi sono verificate da
-34 test che girano senza far partire alcuna interfaccia, ed è anche ciò che
-rende realistica un'estensione ad altri dispositivi: una versione web o mobile
-riscriverebbe i 31 file di `view` e riuserebbe gli altri 53.
+34 test (`RatMazeControllerTest` e `RatMazeTest`) che girano senza far partire
+alcuna interfaccia, ed è anche ciò che rende realistica un'estensione ad altri
+dispositivi: una versione web o mobile riscriverebbe i 31 file di `view` e
+riuserebbe gli altri 53.
+
+I due conteggi non coincidono perché contano insiemi diversi: 53 sono le classi
+fuori da `view`, 55 quelle che non importano JavaFX. La differenza sta ai due
+estremi — `MainApp` e `Sound` stanno fuori da `view` ma usano JavaFX, mentre
+`Navigator`, `FloorSceneFactory`, `ProfilePortraits` e `SceneOutcome` stanno in
+`view` senza importarlo.
 
 ## Il pattern Model-View-Controller
 
@@ -72,7 +79,11 @@ della persistenza.
 
 ## I principi SOLID nel progetto
 
-**S — Responsabilità singola.** Il caso più esplicito è la scomposizione della
+Di seguito, per ciascun principio, un punto del progetto in cui è stato
+applicato. Non sono una verifica formale: sono le scelte che quel principio
+ha guidato, con il codice a cui si riferiscono.
+
+**S — Responsabilità singola.** Un'applicazione del principio è la scomposizione della
 persistenza in tre archivi invece di uno: `SaveManager` (la partita in corso),
 `RecordStore` (i migliori risultati) e `PlayerRegistry` (i nomi usati) hanno
 tempi di vita diversi — il primo viene sostituito da "Nuova partita", gli altri
@@ -86,11 +97,12 @@ contenuto → scene, popolato in `registerFloors()`, e il metodo che lo consulta
 resta invariato. Allo stesso modo `SceneFlow` incatena un numero qualsiasi di
 scene senza sapere quali siano.
 
-**L — Sostituzione di Liskov.** Le implementazioni sono sostituibili davvero, e
-i test lo dimostrano: `FakeSaveManager`, `FakeRecordStore` e
+**L — Sostituzione di Liskov.** La scelta segue il principio là dove i test
+sostituiscono le implementazioni reali: `FakeSaveManager`, `FakeRecordStore` e
 `FakeQuestionRepository` prendono il posto delle versioni su file senza che il
-codice che le usa se ne accorga. Nessuna implementazione solleva
-`UnsupportedOperationException` per metodi che non le interessano.
+codice che le usa se ne accorga. Nelle implementazioni presenti nessun metodo
+dell'interfaccia è lasciato inattivo o solleva
+`UnsupportedOperationException`.
 
 **I — Segregazione delle interfacce.** Le interfacce sono piccole e mirate:
 `RecordStore` ha due metodi, `PlayerRegistry` due, `FloorContent` uno,
@@ -100,9 +112,10 @@ di un altro — per un tempo vince il più basso, per un punteggio il più alto:
 il confronto vive in `TrialRecord`, l'unico che conosce il significato del
 numero.
 
-**D — Inversione delle dipendenze.** Il `GameController` dipende da
-`SaveManager` e `QuestionRepository`, non da `FileSaveManager` e
-`JsonQuestionRepository`; le implementazioni concrete vengono scelte in un
+**D — Inversione delle dipendenze.** Il progetto applica il principio
+attraverso l'iniezione da costruttore: il `GameController` riceve
+`GameEngine`, `SaveManager` e `QuestionRepository`, cioè le astrazioni, non
+`FileSaveManager` e `JsonQuestionRepository`; le implementazioni concrete vengono scelte in un
 unico punto, `Navigator`, e iniettate dal costruttore. Le scene dipendono
 dall'astrazione del catalogo e non dal fatto che le domande stiano in un JSON.
 
@@ -194,5 +207,6 @@ Due dettagli servono a non peggiorare nulla:
 
 Il vantaggio architetturale è che nessun altro se ne accorge. `Navigator`,
 `GameController` e i piani continuano a vedere un `QuestionRepository`, e non
-sanno se dietro ci sia una lettura immediata o differita: è il principio di
-sostituzione di Liskov messo al lavoro.
+sanno se dietro ci sia una lettura immediata o differita. È la condizione
+che il principio di sostituzione di Liskov richiede: il decoratore si comporta
+come l'oggetto che avvolge, salvo il momento in cui il lavoro viene svolto.

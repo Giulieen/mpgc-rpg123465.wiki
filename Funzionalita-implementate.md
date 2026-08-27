@@ -3,16 +3,15 @@
 ## L'ambito di questa versione
 
 Tower of Self è qui alla sua **prima release**: tre piani, otto dilemmi, sette
-profili raggiungibili, salvataggio e record. Tutto ciò che è elencato in questa
-pagina funziona — non è un prototipo lasciato a metà — ma è dichiaratamente una
+profili raggiungibili, salvataggio e record. Le funzionalità elencate in questa
+pagina sono complete e giocabili; il progetto è però dichiaratamente una
 **demo** della Torre immaginata, che di piani ne prevede di più.
 
 Da qui discende una scelta che si vede giocando: la schermata finale non
 annuncia un verdetto. Dice *"il tuo profilo sta andando verso"* e invita a
-completare la Torre. Con otto dilemmi il profilo è una **direzione**, non una
-diagnosi: più piani porterebbero più risposte e quindi una lettura più netta.
-Presentarlo come definitivo sarebbe disonesto verso il giocatore, e il gioco
-infatti non lo fa.
+completare la Torre. Con otto dilemmi il profilo indica una **tendenza**, non
+un esito definitivo: più piani porterebbero più risposte e quindi un ritratto
+più marcato. Il gioco lo presenta quindi per quello che è.
 
 I punti previsti per aggiungere piani, prove e dilemmi — senza modificare il
 codice esistente — sono descritti in [Estendere il gioco](Estendere-il-gioco).
@@ -72,11 +71,11 @@ Record conservato: **punteggio** (`altezze.punteggio`, vince il più alto).
   associata a un tratto nascosto — Coraggio, Curiosità o Avventura — che il
   giocatore non vede.
 - **Il profilo che emerge.** Dai conteggi dei tre tratti nasce uno dei sette
-  profili:
-  tre "puri" (Coraggioso, Curioso, Avventuriero), tre "misti" (Esploratore,
-  Risoluto, Visionario) e uno di equilibrio (Imprevedibile). Le difficoltà
-  della prova non influiscono: sbagliare una combinazione non dice nulla su
-  chi sta giocando.
+  profili: tre "puri" (Coraggioso, Curioso, Avventuriero), tre "misti"
+  (Esploratore, Risoluto, Visionario) e uno di equilibrio (Imprevedibile). I
+  profili hanno finalità narrativa: sono l'esito del gioco, non una valutazione
+  di chi lo gioca. Le difficoltà della prova non vi contribuiscono — sbagliare
+  una combinazione non incide sul risultato.
 - **Salvataggio a checkpoint.** Si salva l'ingresso di un piano, non un istante
   qualsiasi: ricaricando si riparte dall'inizio dello stesso piano, senza che
   le risposte già date su quel piano vengano contate due volte.

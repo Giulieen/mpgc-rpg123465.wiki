@@ -1,15 +1,16 @@
 # Organizzazione dei dati e persistenza
 
-Il gioco conserva quattro cose diverse, con tre tempi di vita diversi. Non
-esiste quindi *un* meccanismo di persistenza, ma quattro, ognuno scelto per la
-natura del dato che deve conservare.
+Il gioco tratta quattro insiemi di dati, con tempi di vita diversi, e per
+ciascuno usa il formato adatto alla sua natura. Uno solo è di sola lettura — il
+catalogo dei dilemmi, che fa parte del gioco — mentre gli altri tre sono
+archivi scritti durante la partita.
 
 | Dato | Dove | Formato | Vive quanto |
 | --- | --- | --- | --- |
 | Il catalogo dei dilemmi | `src/main/resources/data/questions.json` | JSON (Gson) | Sola lettura: fa parte del gioco |
 | La partita in corso | `saves/save.dat` | Serializzazione Java | Fino alla partita successiva |
-| I record delle prove | `saves/records.properties` | Properties | Per sempre, su questa installazione |
-| I nomi già usati | `saves/players.txt` | Testo, un nome per riga | Per sempre, su questa installazione |
+| I record delle prove | `saves/records.properties` | Properties | Oltre le singole partite, finché il file resta |
+| I nomi già usati | `saves/players.txt` | Testo, un nome per riga | Oltre le singole partite, finché il file resta |
 
 La cartella `saves/` è esclusa dal repository: contiene dati di esecuzione, non
 codice.
@@ -44,8 +45,8 @@ diverse, tre archivi, tre interfacce:
 }
 ```
 
-`JsonQuestionRepository` lo legge una volta per esecuzione ed estrae domande a
-caso, senza ripetizioni, nella quantità che il piano chiede. Un catalogo
+`JsonQuestionRepository` legge il file una sola volta, alla costruzione, e ne
+tiene in memoria le categorie; poi estrae domande a caso, senza ripetizioni, nella quantità che il piano chiede. Un catalogo
 mancante, illeggibile o troppo povero non fa cadere l'applicazione: solleva una
 `QuestionCatalogException`, che il `Navigator` trasforma in un messaggio a
 schermo e in un nuovo tentativo alla partita seguente.
