@@ -13,8 +13,9 @@ completare la Torre. Con otto dilemmi il profilo indica una **tendenza**, non
 un esito definitivo: più piani porterebbero più risposte e quindi un ritratto
 più marcato. Il gioco lo presenta quindi per quello che è.
 
-I punti previsti per aggiungere piani, prove e dilemmi — limitando le modifiche ai
-punti di estensione previsti — sono descritti in [Estendere il gioco](Estendere-il-gioco).
+I punti previsti per aggiungere piani, prove e dilemmi — limitando le modifiche
+ai punti di estensione previsti — sono descritti in
+[Estendere il gioco](Estendere-il-gioco).
 
 ## Il giro di una partita
 
