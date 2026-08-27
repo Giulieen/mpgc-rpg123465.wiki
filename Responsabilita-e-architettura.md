@@ -128,7 +128,7 @@ realizza. Dove la struttura somiglia a un pattern senza esserlo, è detto.
 | --- | --- | --- |
 | **MVC** | i package `model`, `view`, `controller` | Separa le regole dalla rappresentazione; è il pattern portante, descritto nella sezione dedicata più sopra |
 | **Repository** | `QuestionRepository`, `SaveManager`, `RecordStore`, `PlayerRegistry` | L'interfaccia sta nel livello che ne ha bisogno, l'implementazione in `persistence`: il modello non sa che esistono i file |
-| **Factory Method** | `GameFactory`, `FloorSceneFactory` | Costruire una partita e scegliere le scene di un piano senza che il chiamante conosca le classi concrete |
+| **Factory / Simple Factory** | `GameFactory` | Centralizza la costruzione di una nuova partita e della Torre |
 | **Registro di costruttori** | `FloorSceneFactory` | Una `Map<Class<? extends FloorContent>, Function<…>>` al posto di una catena di `instanceof`: aggiungere un piano è aggiungere una riga, non modificare un `if` |
 | **Decorator** | `BackgroundQuestionCatalog` | Implementa `QuestionRepository` e ne incapsula un altro, spostando la lettura su un thread separato senza che nessuno dei chiamanti cambi una riga |
 | **Dependency Injection** | tutti i costruttori | Le dipendenze si passano da fuori, non si cercano da dentro. Nessun singleton: per questo i test possono sostituirle con i fake di `testing` |

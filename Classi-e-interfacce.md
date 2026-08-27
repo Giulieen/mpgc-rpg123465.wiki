@@ -84,7 +84,7 @@ e nel catalogo delle domande, non nei nomi dei package.
 | --- | --- |
 | `Dilemma` | Un dilemma "Preferiresti" con le sue due risposte |
 | `DilemmaOption` | Una risposta possibile, con il tratto che le è associato |
-| `DilemmaSequence` | Tiene l'ordine dei dilemmi di un piano e impedisce le ripetizioni |
+| `DilemmaSequence` | Tiene l'ordine dei dilemmi di un piano e impedisce che lo stesso dilemma venga risolto due volte |
 | **`QuestionRepository`** | Estrarre domande casuali da una categoria. L'interfaccia vive qui, l'implementazione in `persistence`: è l'inversione delle dipendenze resa visibile dall'albero |
 | `QuestionCatalogException` | Segnala un catalogo mancante, corrotto o incompleto |
 
