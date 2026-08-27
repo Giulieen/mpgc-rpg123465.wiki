@@ -2,8 +2,8 @@
 
 ## Le responsabilità individuate
 
-Progettando il gioco sono emerse cinque responsabilità distinte, e i package di
-primo livello le rispecchiano una a una.
+Progettando il gioco sono emerse cinque responsabilità distinte, e i package
+di primo livello le rispecchiano una a una.
 
 | Responsabilità | Package | Domanda a cui risponde |
 | --- | --- | --- |
@@ -13,10 +13,11 @@ primo livello le rispecchiano una a una.
 | Conservare i dati | `persistence` | Cosa sopravvive alla chiusura, e dove? |
 | Dare voce agli ambienti | `audio` | Che cosa si sente? |
 
-Dentro `model` e `view` la suddivisione prosegue per argomento — `model.floors`
-e `view.floors` hanno un sottopackage per ciascun piano — così ogni prova resta
-raccolta in un punto solo, ma senza mai mescolare le regole con la grafica.
-L'albero completo è nella pagina [Classi e interfacce](Classi-e-interfacce).
+Dentro `model` e `view` la suddivisione prosegue per argomento —
+`model.floors` e `view.floors` hanno un sottopackage per ciascun piano — così
+ogni prova resta raccolta in un punto solo, ma senza mai mescolare le regole
+con la grafica. L'albero completo è nella pagina [Classi e
+interfacce](Classi-e-interfacce).
 
 ## La divisione fondamentale: regole e rappresentazione
 
@@ -26,11 +27,11 @@ disegnate**.
 > **55 delle 84 classi di `src/main` non contengono una sola `import javafx`,**
 > **e JavaFX compare soltanto dentro `view`, `audio` e `MainApp`.**
 
-Sono senza JavaFX il modello, i controller, la persistenza e — soprattutto — la
-logica delle tre prove: `RatMazeController` e `RatMaze` conoscono il labirinto e
-i topi senza sapere come si disegnano, `CombinationLockState` conosce la
-serratura senza sapere come appare, `BridgeRoute` e `ArrowChallenge` conoscono
-la traversata senza sapere che esiste uno schermo.
+Sono senza JavaFX il modello, i controller, la persistenza e — soprattutto —
+la logica delle tre prove: `RatMazeController` e `RatMaze` conoscono il
+labirinto e i topi senza sapere come si disegnano, `CombinationLockState`
+conosce la serratura senza sapere come appare, `BridgeRoute` e
+`ArrowChallenge` conoscono la traversata senza sapere che esiste uno schermo.
 
 Questo è il motivo per cui le regole della prova dei Topi sono verificate da
 34 test (`RatMazeControllerTest` e `RatMazeTest`) che girano senza far partire
@@ -38,11 +39,11 @@ alcuna interfaccia, ed è anche ciò che rende realistica un'estensione ad altri
 dispositivi: una versione web o mobile riscriverebbe i 31 file di `view` e
 riuserebbe gli altri 53.
 
-I due conteggi non coincidono perché contano insiemi diversi: 53 sono le classi
-fuori da `view`, 55 quelle che non importano JavaFX. La differenza sta ai due
-estremi — `MainApp` e `Sound` stanno fuori da `view` ma usano JavaFX, mentre
-`Navigator`, `FloorSceneFactory`, `ProfilePortraits` e `SceneOutcome` stanno in
-`view` senza importarlo.
+I due conteggi non coincidono perché contano insiemi diversi: 53 sono le
+classi fuori da `view`, 55 quelle che non importano JavaFX. La differenza sta
+ai due estremi — `MainApp` e `Sound` stanno fuori da `view` ma usano JavaFX,
+mentre `Navigator`, `FloorSceneFactory`, `ProfilePortraits` e `SceneOutcome`
+stanno in `view` senza importarlo.
 
 ## Il pattern Model-View-Controller
 
@@ -80,24 +81,26 @@ della persistenza.
 ## I principi SOLID nel progetto
 
 Di seguito, per ciascun principio, un punto del progetto in cui è stato
-applicato. Non sono una verifica formale: sono le scelte che quel principio
-ha guidato, con il codice a cui si riferiscono.
+applicato. Non sono una verifica formale: sono le scelte che quel principio ha
+guidato, con il codice a cui si riferiscono.
 
 **S — Responsabilità singola.** Un'applicazione del principio è la
-scomposizione della persistenza in tre archivi invece di uno: `SaveManager` (la partita in corso),
-`RecordStore` (i migliori risultati) e `PlayerRegistry` (i nomi usati) hanno
-tempi di vita diversi — il primo viene sostituito da "Nuova partita", gli altri
-due devono sopravvivergli — e tenerli separati impedisce che una regola
-contamini l'altra. Sullo stesso principio, ogni piano separa il contenuto (i
-dati e i testi), il controller (le regole) e la scena (la rappresentazione).
+scomposizione della persistenza in tre archivi invece di uno: `SaveManager`
+(la partita in corso), `RecordStore` (i migliori risultati) e `PlayerRegistry`
+(i nomi usati) hanno tempi di vita diversi — il primo viene sostituito da
+"Nuova partita", gli altri due devono sopravvivergli — e tenerli separati
+impedisce che una regola contamini l'altra. Sullo stesso principio, ogni piano
+separa il contenuto (i dati e i testi), il controller (le regole) e la scena
+(la rappresentazione).
 
 **O — Aperto/chiuso.** Il principio ha guidato la costruzione delle scene:
-aggiungere un piano non richiede di modificare la logica che le sceglie, ma solo
-di registrare il nuovo abbinamento. `FloorSceneFactory` tiene gli abbinamenti
-contenuto → scene in una `Map<Class<? extends FloorContent>, Function<…>>`,
-popolata in `registerFloors()`, al posto di una catena di `instanceof`: il
-metodo che la consulta, `scenesFor`, resta invariato. Allo stesso modo
-`SceneFlow` incatena un numero qualsiasi di scene senza sapere quali siano.
+aggiungere un piano non richiede di modificare la logica che le sceglie, ma
+solo di registrare il nuovo abbinamento. `FloorSceneFactory` tiene gli
+abbinamenti contenuto → scene in una `Map<Class<? extends FloorContent>,
+Function<…>>`, popolata in `registerFloors()`, al posto di una catena di
+`instanceof`: il metodo che la consulta, `scenesFor`, resta invariato. Allo
+stesso modo `SceneFlow` incatena un numero qualsiasi di scene senza sapere
+quali siano.
 
 **L — Sostituzione di Liskov.** La scelta segue il principio là dove i test
 sostituiscono le implementazioni reali: `FakeSaveManager`, `FakeRecordStore` e
@@ -118,11 +121,11 @@ numero.
 attraverso l'iniezione da costruttore: il `GameController` riceve
 `GameEngine`, `SaveManager` e `QuestionRepository`, cioè le astrazioni, non
 `FileSaveManager` e `JsonQuestionRepository`; le implementazioni concrete
-vengono scelte in un unico punto, `Navigator`, e iniettate dal costruttore.
-Le scene dipendono dall'astrazione del catalogo e non dal fatto che le domande stiano in un JSON.
-Nel progetto non esistono singleton né accessi statici a un archivio: è la
-ragione per cui i test possono sostituire ogni dipendenza con un finto
-equivalente.
+vengono scelte in un unico punto, `Navigator`, e iniettate dal costruttore. Le
+scene dipendono dall'astrazione del catalogo e non dal fatto che le domande
+stiano in un JSON. Nel progetto non esistono singleton né accessi statici a un
+archivio: è la ragione per cui i test possono sostituire ogni dipendenza con
+un finto equivalente.
 
 ## Convenzioni di codice
 
@@ -172,8 +175,8 @@ grafico di JavaFX è uno solo, e finché legge non ridisegna nulla.
 lettura vera. Manda il lavoro a un `ExecutorService` a thread singolo appena
 il navigatore viene costruito — mentre il menu si sta ancora disegnando — e
 conserva il `Future` che ne rappresenta il risultato. Quando qualcuno chiede
-le domande, il lavoro è quasi sempre già finito e la richiesta non attende;
-se non lo fosse, attende, e il comportamento torna identico a una lettura
+le domande, il lavoro è quasi sempre già finito e la richiesta non attende; se
+non lo fosse, attende, e il comportamento torna identico a una lettura
 immediata.
 
 Due dettagli servono a non peggiorare nulla:
@@ -187,6 +190,6 @@ Due dettagli servono a non peggiorare nulla:
 
 Il vantaggio architetturale è che nessun altro se ne accorge. `Navigator`,
 `GameController` e i piani continuano a vedere un `QuestionRepository`, e non
-sanno se dietro ci sia una lettura immediata o differita. È la condizione
-che il principio di sostituzione di Liskov richiede: il decoratore si comporta
+sanno se dietro ci sia una lettura immediata o differita. È la condizione che
+il principio di sostituzione di Liskov richiede: il decoratore si comporta
 come l'oggetto che avvolge, salvo il momento in cui il lavoro viene svolto.
