@@ -4,9 +4,16 @@ Tutte le classi appartengono al package `it.unicam.cs.mpgc.rpg123465` e ai suoi
 sottopackage. Le **interfacce** sono segnate in grassetto.
 
 Gli identificatori sono in inglese, i commenti e i testi mostrati al giocatore
-in italiano. Le uniche eccezioni sono i tre tratti `CORAGGIO`, `CURIOSITA` e
-`AVVENTURA`, che con quel nome compaiono nel catalogo delle domande, e i nomi
-dei metodi di test, scritti come frasi.
+in italiano. Le eccezioni sono tre, tutte motivate:
+
+- i tratti `CORAGGIO`, `CURIOSITA` e `AVVENTURA`, che con quel nome compaiono
+  nel catalogo delle domande: cambiarli significherebbe cambiare il JSON;
+- i campi di `MindState` che li contano (`coraggio`, `curiosita`, `avventura`).
+  `MindState` è `Serializable` e finisce nel file di salvataggio: il nome dei
+  campi fa parte del formato, e rinominarli renderebbe illeggibili le partite
+  già salvate;
+- i nomi dei metodi di test, scritti come frasi italiane, perché il nome di un
+  test *è* la specifica che quel test verifica.
 
 ## L'albero dei package
 

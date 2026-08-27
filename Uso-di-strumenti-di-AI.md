@@ -44,6 +44,12 @@ d'esame e con gli argomenti del corso. Le correzioni concordate:
   alla convenzione sui nomi. I testi mostrati al giocatore, le chiavi dei
   record e le categorie del catalogo restano invariati: sono stringhe, non
   identificatori;
+- **traduzione degli ultimi identificatori rimasti**: i metodi factory
+  `topi()`, `buio()` e `altezze()` sono diventati `fearEncounter()`,
+  `darkRoom()` e `altitudeCrossing()`, e le variabili locali che ne
+  raccoglievano il risultato sono passate all'inglese. I campi di `MindState`
+  sono stati lasciati in italiano di proposito: la classe è `Serializable` e
+  il nome dei campi fa parte del formato dei salvataggi;
 - **rimozione dei percorsi delle immagini dal dominio**: `ProfilePortraits`
   nel package `view`, così `PlayerProfile` non conosce più le risorse grafiche;
 - **riscrittura di `FloorSceneFactory`** come elenco di abbinamenti

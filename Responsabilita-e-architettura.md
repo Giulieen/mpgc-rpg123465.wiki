@@ -106,6 +106,31 @@ numero.
 unico punto, `Navigator`, e iniettate dal costruttore. Le scene dipendono
 dall'astrazione del catalogo e non dal fatto che le domande stiano in un JSON.
 
+## Design pattern
+
+Sono elencati solo i pattern effettivamente applicati, con la classe che li
+realizza. Dove la struttura somiglia a un pattern senza esserlo, è detto.
+
+| Pattern | Dove | Cosa risolve |
+| --- | --- | --- |
+| **MVC** | i package `model`, `view`, `controller` | Separa le regole dalla rappresentazione; è il pattern portante, descritto nella sezione dedicata più sopra |
+| **Repository** | `QuestionRepository`, `SaveManager`, `RecordStore`, `PlayerRegistry` | L'interfaccia sta nel livello che ne ha bisogno, l'implementazione in `persistence`: il modello non sa che esistono i file |
+| **Factory Method** | `GameFactory`, `FloorSceneFactory` | Costruire una partita e scegliere le scene di un piano senza che il chiamante conosca le classi concrete |
+| **Registro di costruttori** | `FloorSceneFactory` | Una `Map<Class<? extends FloorContent>, Function<…>>` al posto di una catena di `instanceof`: aggiungere un piano è aggiungere una riga, non modificare un `if` |
+| **Decorator** | `BackgroundQuestionCatalog` | Implementa `QuestionRepository` e ne incapsula un altro, spostando la lettura su un thread separato senza che nessuno dei chiamanti cambi una riga |
+| **Dependency Injection** | tutti i costruttori | Le dipendenze si passano da fuori, non si cercano da dentro. Nessun singleton: per questo i test possono sostituirle con i fake di `testing` |
+
+Tre strutture che *sembrano* pattern e non lo sono, per evitare equivoci:
+
+- `LevelState` è una macchina a stati, non il pattern **State**: è una `enum`
+  senza comportamento, gli stati non sono oggetti polimorfi.
+- `SceneFlow` mostra le scene di un piano una dopo l'altra: è un sequenziatore,
+  non una **Chain of Responsibility** — nessuno passa una richiesta al
+  successivo finché qualcuno la gestisce.
+- I `Consumer` e i `Runnable` passati alle scene sono callback. L'unico
+  **Observer** del progetto è quello di JavaFX (`sceneProperty().addListener`),
+  che il gioco usa senza implementarlo.
+
 ## Convenzioni di codice
 
 - **Identificatori in inglese, commenti e testi in italiano.** L'unica
