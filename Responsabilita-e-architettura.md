@@ -91,11 +91,12 @@ due devono sopravvivergli — e tenerli separati impedisce che una regola
 contamini l'altra. Sullo stesso principio, ogni piano separa il contenuto (i
 dati e i testi), il controller (le regole) e la scena (la rappresentazione).
 
-**O — Aperto/chiuso.** Aggiungere un piano non richiede di modificare il codice
-che li mostra: `FloorSceneFactory` tiene un elenco di abbinamenti
-contenuto → scene, popolato in `registerFloors()`, e il metodo che lo consulta
-resta invariato. Allo stesso modo `SceneFlow` incatena un numero qualsiasi di
-scene senza sapere quali siano.
+**O — Aperto/chiuso.** Il principio ha guidato la costruzione delle scene:
+aggiungere un piano non richiede di modificare la logica che le sceglie, ma solo
+di registrare il nuovo abbinamento. `FloorSceneFactory` tiene un elenco di
+abbinamenti contenuto → scene, popolato in `registerFloors()`, e il metodo che
+lo consulta, `scenesFor`, resta invariato. Allo stesso modo `SceneFlow`
+incatena un numero qualsiasi di scene senza sapere quali siano.
 
 **L — Sostituzione di Liskov.** La scelta segue il principio là dove i test
 sostituiscono le implementazioni reali: `FakeSaveManager`, `FakeRecordStore` e
