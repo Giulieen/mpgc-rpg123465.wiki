@@ -83,8 +83,8 @@ Di seguito, per ciascun principio, un punto del progetto in cui è stato
 applicato. Non sono una verifica formale: sono le scelte che quel principio
 ha guidato, con il codice a cui si riferiscono.
 
-**S — Responsabilità singola.** Un'applicazione del principio è la scomposizione della
-persistenza in tre archivi invece di uno: `SaveManager` (la partita in corso),
+**S — Responsabilità singola.** Un'applicazione del principio è la
+scomposizione della persistenza in tre archivi invece di uno: `SaveManager` (la partita in corso),
 `RecordStore` (i migliori risultati) e `PlayerRegistry` (i nomi usati) hanno
 tempi di vita diversi — il primo viene sostituito da "Nuova partita", gli altri
 due devono sopravvivergli — e tenerli separati impedisce che una regola
@@ -93,10 +93,11 @@ dati e i testi), il controller (le regole) e la scena (la rappresentazione).
 
 **O — Aperto/chiuso.** Il principio ha guidato la costruzione delle scene:
 aggiungere un piano non richiede di modificare la logica che le sceglie, ma solo
-di registrare il nuovo abbinamento. `FloorSceneFactory` tiene un elenco di
-abbinamenti contenuto → scene, popolato in `registerFloors()`, e il metodo che
-lo consulta, `scenesFor`, resta invariato. Allo stesso modo `SceneFlow`
-incatena un numero qualsiasi di scene senza sapere quali siano.
+di registrare il nuovo abbinamento. `FloorSceneFactory` tiene gli abbinamenti
+contenuto → scene in una `Map<Class<? extends FloorContent>, Function<…>>`,
+popolata in `registerFloors()`, al posto di una catena di `instanceof`: il
+metodo che la consulta, `scenesFor`, resta invariato. Allo stesso modo
+`SceneFlow` incatena un numero qualsiasi di scene senza sapere quali siano.
 
 **L — Sostituzione di Liskov.** La scelta segue il principio là dove i test
 sostituiscono le implementazioni reali: `FakeSaveManager`, `FakeRecordStore` e
@@ -116,34 +117,12 @@ numero.
 **D — Inversione delle dipendenze.** Il progetto applica il principio
 attraverso l'iniezione da costruttore: il `GameController` riceve
 `GameEngine`, `SaveManager` e `QuestionRepository`, cioè le astrazioni, non
-`FileSaveManager` e `JsonQuestionRepository`; le implementazioni concrete vengono scelte in un
-unico punto, `Navigator`, e iniettate dal costruttore. Le scene dipendono
-dall'astrazione del catalogo e non dal fatto che le domande stiano in un JSON.
-
-## Design pattern
-
-Sono elencati solo i pattern effettivamente applicati, con la classe che li
-realizza. Dove la struttura somiglia a un pattern senza esserlo, è detto.
-
-| Pattern | Dove | Cosa risolve |
-| --- | --- | --- |
-| **MVC** | i package `model`, `view`, `controller` | Separa le regole dalla rappresentazione; è il pattern portante, descritto nella sezione dedicata più sopra |
-| **Repository** | `QuestionRepository`, `SaveManager`, `RecordStore`, `PlayerRegistry` | L'interfaccia sta nel livello che ne ha bisogno, l'implementazione in `persistence`: il modello non sa che esistono i file |
-| **Factory / Simple Factory** | `GameFactory` | Centralizza la costruzione di una nuova partita e della Torre |
-| **Registro di costruttori** | `FloorSceneFactory` | Una `Map<Class<? extends FloorContent>, Function<…>>` al posto di una catena di `instanceof`: aggiungere un piano è aggiungere una riga, non modificare un `if` |
-| **Decorator** | `BackgroundQuestionCatalog` | Implementa `QuestionRepository` e ne incapsula un altro, spostando la lettura su un thread separato senza che nessuno dei chiamanti cambi una riga |
-| **Dependency Injection** | tutti i costruttori | Le dipendenze si passano da fuori, non si cercano da dentro. Nessun singleton: per questo i test possono sostituirle con i fake di `testing` |
-
-Tre strutture che *sembrano* pattern e non lo sono, per evitare equivoci:
-
-- `LevelState` è una macchina a stati, non il pattern **State**: è una `enum`
-  senza comportamento, gli stati non sono oggetti polimorfi.
-- `SceneFlow` mostra le scene di un piano una dopo l'altra: è un sequenziatore,
-  non una **Chain of Responsibility** — nessuno passa una richiesta al
-  successivo finché qualcuno la gestisce.
-- I `Consumer` e i `Runnable` passati alle scene sono callback. L'unico
-  **Observer** del progetto è quello di JavaFX (`sceneProperty().addListener`),
-  che il gioco usa senza implementarlo.
+`FileSaveManager` e `JsonQuestionRepository`; le implementazioni concrete
+vengono scelte in un unico punto, `Navigator`, e iniettate dal costruttore.
+Le scene dipendono dall'astrazione del catalogo e non dal fatto che le domande stiano in un JSON.
+Nel progetto non esistono singleton né accessi statici a un archivio: è la
+ragione per cui i test possono sostituire ogni dipendenza con un finto
+equivalente.
 
 ## Convenzioni di codice
 
