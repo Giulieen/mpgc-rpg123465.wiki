@@ -154,6 +154,19 @@ Tre strutture che *sembrano* pattern e non lo sono, per evitare equivoci:
 - **Validazione nei costruttori.** Gli oggetti non esistono in uno stato non
   valido: parametri nulli o fuori intervallo sollevano
   `IllegalArgumentException` alla costruzione.
+- **Metodi corti, che fanno una cosa sola.** Sui 463 metodi del progetto la
+  lunghezza mediana è di 6 righe: l'86% sta entro le venti, uno solo supera le
+  sessanta. Le classi della vista sono lunghe, ma perché contengono molti
+  metodi brevi, non metodi lunghi.
+- **Pochi argomenti, con una deroga dichiarata.** Nessun costruttore supera i
+  tre parametri e nessun metodo di `model`, `controller` o `persistence` ne ha
+  più di due. Quindici metodi della sola vista li superano, e sono tutti
+  posizionamenti grafici: là i quattro numeri di una dimensione e di un punto
+  restano sciolti, come JavaFX stessa li tratta in `setPrefSize` e nei
+  costruttori delle forme. Il raggruppamento dei dati correlati — il *data
+  clumping* del Clean Code — è stato applicato dove i valori sono un'entità del
+  dominio: `GridPosition` sostituisce riga e colonna nel labirinto, `BridgeSpec`
+  raccoglie i parametri di un ponte.
 
 ## Il caricamento del catalogo non blocca lo schermo
 
