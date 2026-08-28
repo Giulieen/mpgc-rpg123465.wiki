@@ -32,9 +32,16 @@ L'ambito è descritto in
 ./gradlew run
 ```
 
-Su Windows `gradlew.bat` al posto di `./gradlew`. Basta avere un JDK dalla 21 alla 25
-(Gradle 9 non supporta ancora le successive): il codice viene compilato con Java 25, che Gradle scarica da sé alla
-prima compilazione grazie al foojay-resolver dichiarato in `settings.gradle`.
+Su Windows `gradlew.bat` al posto di `./gradlew`. **Sempre il wrapper, mai un
+Gradle installato sul computer**: è il wrapper a garantire la versione giusta.
+
+L'unico prerequisito è un JDK fra la 21 e la 25, che serve solo ad avviare il
+wrapper. Tutto il resto se lo procura Gradle: la propria distribuzione, JavaFX
+25 e il JDK 25 con cui il progetto viene compilato ed eseguito. Quest'ultimo è
+dichiarato in `gradle/gradle-daemon-jvm.properties`, che elenca da dove
+scaricarlo per ciascuna piattaforma — Windows, macOS Intel e macOS Apple
+Silicon compresi — e il foojay-resolver di `settings.gradle` fa lo stesso per
+la toolchain di compilazione.
 
 ## Numeri del progetto
 
