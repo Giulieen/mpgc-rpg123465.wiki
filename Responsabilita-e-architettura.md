@@ -24,7 +24,7 @@ interfacce](Classi-e-interfacce).
 La scelta architetturale principale è che **le regole non sanno di essere
 disegnate**.
 
-> **55 delle 84 classi di `src/main` non contengono una sola `import javafx`,**
+> **57 delle 87 classi di `src/main` non contengono una sola `import javafx`,**
 > **e JavaFX compare soltanto dentro `view`, `audio` e `MainApp`.**
 
 Sono senza JavaFX il modello, i controller, la persistenza e — soprattutto —
@@ -36,12 +36,13 @@ conosce la serratura senza sapere come appare, `BridgeRoute` e
 Questo è il motivo per cui le regole della prova dei Topi sono verificate da
 34 test (`RatMazeControllerTest` e `RatMazeTest`) che girano senza far partire
 alcuna interfaccia, ed è anche ciò che rende realistica un'estensione ad altri
-dispositivi: una versione web o mobile riscriverebbe i 31 file di `view` e
-riuserebbe gli altri 53.
+dispositivi: una versione web o mobile riscriverebbe i 32 file di `view` e
+riuserebbe gli altri 55.
 
-I due conteggi non coincidono perché contano insiemi diversi: 53 sono le
-classi fuori da `view`, 55 quelle che non importano JavaFX. La differenza sta
-ai due estremi — `MainApp` e `Sound` stanno fuori da `view` ma usano JavaFX,
+I due conteggi non coincidono perché contano insiemi diversi: 55 sono le
+classi fuori da `view`, 57 quelle che non importano JavaFX. La differenza sta
+ai due estremi — `MainApp` e `JavaFxSoundPlayer` stanno fuori da `view` ma
+usano JavaFX,
 mentre `Navigator`, `FloorSceneFactory`, `ProfilePortraits` e `SceneOutcome`
 stanno in `view` senza importarlo.
 
@@ -125,7 +126,30 @@ vengono scelte in un unico punto, `Navigator`, e iniettate dal costruttore. Le
 scene dipendono dall'astrazione del catalogo e non dal fatto che le domande
 stiano in un JSON. Nel progetto non esistono singleton né accessi statici a un
 archivio: è la ragione per cui i test possono sostituire ogni dipendenza con
-un finto equivalente.
+un finto equivalente. Anche il suono, che per comodità si raggiunge dalla
+facciata statica `Sound`, dietro è un `SoundPlayer`: `Sound.use(...)` ne
+installa un altro, ed è così che `SoundTest` verifica gli effetti senza avviare
+il motore multimediale.
+
+## Il suono: due meccanismi, due esigenze
+
+Gli effetti e gli ambienti hanno bisogni opposti, e il progetto li tratta in
+modo diverso invece di cercare una via unica.
+
+| | Formato | Meccanismo JavaFX | Perché |
+| --- | --- | --- | --- |
+| Effetti legati a un gesto | WAV PCM | `AudioClip` | Un WAV non va decodificato e l'intero suono sta in memoria: parte senza ritardo percepibile, che è ciò che serve quando risponde a un tasto |
+| Ambienti e tracce lunghe | MP3 | `MediaPlayer` | Riproduce mentre legge: per una traccia di minuti sarebbe uno spreco tenerla tutta in memoria, e qualche millisecondo all'avvio non si nota |
+
+La distinzione è nata da un problema reale su macOS, dove gli effetti in MP3
+arrivavano in ritardo rispetto al tasto premuto. Per lo stesso motivo gli
+effetti vengono preparati all'avvio con `SoundPlayer.preload(...)`, che avanza
+di un file per volta invece di caricarli tutti nello stesso istante: costruire
+un `AudioClip` va fatto sul thread grafico, e farlo in blocco produrrebbe una
+pausa proprio mentre il menu si disegna.
+
+`JavaFxSoundPlayer` è l'unica classe che conosce questi dettagli. Chi produce
+suoni vede solo `SoundPlayer`.
 
 ## Convenzioni di codice
 

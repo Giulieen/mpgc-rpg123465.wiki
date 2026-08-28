@@ -57,7 +57,14 @@ d'esame e con gli argomenti del corso. Le correzioni concordate:
 - **nomi delle cartelle delle risorse in inglese** (`images/profili` →
   `images/profiles`, le cartelle del Piano I divise per contenuto in `tiles`,
   `player` e `rats`), con i percorsi aggiornati nel codice e nei test;
-- **rimozione di due costanti mai raggiunte** dall'enum `LevelState`.
+- **rimozione di due costanti mai raggiunte** dall'enum `LevelState`;
+- **audio dietro un'interfaccia**: la logica è passata da `Sound` a
+  `JavaFxSoundPlayer`, che realizza `SoundPlayer`; `Sound` resta come facciata
+  che delega, così le cinquanta chiamate esistenti non sono cambiate e il
+  comportamento è rimasto identico. Le prove installano al suo posto un
+  `FakeSoundPlayer`;
+- **aggancio della tastiera raccolto in `KeyboardBinding`**: era copiato in
+  quattro blocchi identici fra `RatMazeScene` e `HeightsScene`.
 
 **Argomenti del corso**
 
@@ -94,7 +101,7 @@ d'esame e con gli argomenti del corso. Le correzioni concordate:
   tecniche sono stati verificati uno per uno.
 
 Ogni modifica è stata verificata ricompilando il progetto ed eseguendo la
-suite di test, rimasta verde (**291 test**).
+suite di test, rimasta verde (**302 test**).
 
 ## Cosa non è stato delegato
 

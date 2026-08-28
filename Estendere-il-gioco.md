@@ -68,15 +68,15 @@ posto delle versioni su file senza che il codice che le usa se ne accorga.
 ## Portare il gioco su altri dispositivi
 
 È l'estensione che la specifica cita per prima, ed è la ragione della divisione
-principale del progetto: **55 delle 84 classi di `src/main` non contengono una
+principale del progetto: **57 delle 87 classi di `src/main` non contengono una
 sola `import javafx`**.
 
 Restano indipendenti dal toolkit grafico il dominio, il motore, il controller,
 la persistenza, il catalogo delle domande e — soprattutto — le regole delle tre
 prove: `RatMazeController`, `CombinationLockState`, `BridgeRoute`,
-`ArrowChallenge`. Una versione web o mobile riscriverebbe i 31 file della
-vista e riuserebbe gli altri 53 così come sono. I due numeri contano insiemi
-diversi — 53 le classi fuori da `view`, 55 quelle senza JavaFX — come spiegato
+`ArrowChallenge`. Una versione web o mobile riscriverebbe i 32 file della
+vista e riuserebbe gli altri 55 così come sono. I due numeri contano insiemi
+diversi — 55 le classi fuori da `view`, 57 quelle senza JavaFX — come spiegato
 in [Responsabilità e architettura](Responsabilita-e-architettura).
 
 I due confini da rispettare, se si aggiunge codice, sono:

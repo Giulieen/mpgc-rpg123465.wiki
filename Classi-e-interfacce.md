@@ -36,7 +36,7 @@ it.unicam.cs.mpgc.rpg123465
 │
 ├── view                    (8)  tutto ciò che si vede (JavaFX)
 │   ├── screens             (4)  le schermate fuori dai piani
-│   ├── components         (10)  elementi grafici riutilizzabili
+│   ├── components         (11)  elementi grafici riutilizzabili
 │   └── floors                   le scene dei piani, una cartella per piano
 │       ├── rats            (3)  il dilemma, il labirinto, le immagini
 │       ├── darkness        (3)  la stanza, la serratura, le pareti
@@ -48,11 +48,11 @@ it.unicam.cs.mpgc.rpg123465
 │   ├── player              (2)  i nomi già usati
 │   └── question            (2)  il catalogo dei dilemmi
 │
-└── audio                   (2)  musiche in loop ed effetti sonori
+└── audio                   (4)  musiche in loop ed effetti sonori
 ```
 
 Fra parentesi il numero di classi del package, senza contare i sottopackage:
-in tutto 84, di cui 31 nella vista. `floors` e `persistence` non ne hanno di
+in tutto 87, di cui 32 nella vista. `floors` e `persistence` non ne hanno di
 proprie, raccolgono soltanto i package figli.
 
 I nomi delle singole classi non compaiono qui ma nelle tabelle che seguono,
@@ -178,8 +178,9 @@ prima di salire), `ProfileResultScreen` (la schermata conclusiva).
 dilemmi), `ResultOverlay` (il cartello di fine prova), `TrialStats` (il
 riepilogo), `CloseupOverlay` (il primo piano su un oggetto), `RoomLighting`
 (la luce di una stanza al buio), `FogOverlay` (la nebbia), `ScreenShake` (lo
-scuotimento), `ScrollingBackground` (lo sfondo che scorre), `SceneFx` (utilità
-grafiche condivise).
+scuotimento), `ScrollingBackground` (lo sfondo che scorre), `KeyboardBinding` (tiene la
+tastiera agganciata alla scena corrente e la rilascia a fine piano),
+`SceneFx` (utilità grafiche condivise).
 
 ### `view.floors` — le scene dei piani
 
@@ -191,11 +192,15 @@ grafiche condivise).
 
 ## `audio` e avvio
 
-`Sound` (ambienti in loop ed effetti), `SoundCue` (un suono con volume e
-ritardo), `MainApp` (entry point: finestra, icona, suoni, poi il Navigator).
+**`SoundPlayer`** (il servizio audio visto da chi lo usa), `JavaFxSoundPlayer`
+(la sua realizzazione: `AudioClip` per gli effetti, `MediaPlayer` per gli
+ambienti), `Sound` (facciata statica che delega al servizio installato),
+`SoundCue` (un suono con volume e ritardo), `MainApp` (entry point: finestra,
+icona, suoni, poi il Navigator).
 
 ## `testing` (solo nei test)
 
-`FakeSaveManager`, `FakeRecordStore`, `FakeQuestionRepository` e `TestTowers`
-sostituiscono le implementazioni reali nelle prove: sono la dimostrazione
+`FakeSaveManager`, `FakeRecordStore`, `FakeQuestionRepository`,
+`FakeSoundPlayer` e `TestTowers` sostituiscono le implementazioni reali nelle
+prove: sono la dimostrazione
 pratica che il codice dipende dalle astrazioni e non dai file.

@@ -40,9 +40,9 @@ prima compilazione grazie al foojay-resolver dichiarato in `settings.gradle`.
 
 | | |
 | --- | --- |
-| Classi e interfacce (`src/main`) | 84 |
-| Classi in `src/test` | 28: 24 di test e 4 di supporto (i *fake* e `TestTowers`) |
-| Test automatici | 291, tutti superati nell'ultima esecuzione |
-| Classi indipendenti da JavaFX | 55 su 84 |
+| Classi e interfacce (`src/main`) | 87 |
+| Classi in `src/test` | 31: 26 di test e 5 di supporto (i *fake* e `TestTowers`) |
+| Test automatici | 302, tutti superati nell'ultima esecuzione |
+| Classi indipendenti da JavaFX | 57 su 87 |
 | Piani della Torre | 3 |
 | Profili raggiungibili | 7 |
