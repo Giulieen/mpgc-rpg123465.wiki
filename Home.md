@@ -32,9 +32,9 @@ L'ambito è descritto in
 ./gradlew run
 ```
 
-Su Windows `gradlew.bat` al posto di `./gradlew`. Serve Java 25: se manca,
-Gradle lo scarica da sé alla prima compilazione grazie al
-foojay-resolver dichiarato in `settings.gradle`.
+Su Windows `gradlew.bat` al posto di `./gradlew`. Basta avere un JDK dalla 21
+in poi: il codice viene compilato con Java 25, che Gradle scarica da sé alla
+prima compilazione grazie al foojay-resolver dichiarato in `settings.gradle`.
 
 ## Numeri del progetto
 
