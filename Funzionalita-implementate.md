@@ -2,14 +2,14 @@
 
 ## L'ambito di questa versione
 
-Tower of Self è qui alla sua **prima release**: tre piani, otto dilemmi, sette
+Tower of Self è qui alla sua **prima release**: tre piani, sette dilemmi, sette
 profili raggiungibili, salvataggio e record. Le funzionalità elencate in questa
 pagina sono complete e giocabili; il progetto è però dichiaratamente una
 **demo** della Torre immaginata, che di piani ne prevede di più.
 
 Da qui discende una scelta che si vede giocando: la schermata finale non
 annuncia un verdetto. Dice *"il tuo profilo sta andando verso"* e invita a
-completare la Torre. Con otto dilemmi il profilo indica una **tendenza**, non
+completare la Torre. Con sette dilemmi il profilo indica una **tendenza**, non
 un esito definitivo: più piani porterebbero più risposte e quindi un ritratto
 più marcato. Il gioco lo presenta quindi per quello che è.
 
@@ -67,7 +67,7 @@ Record conservato: **punteggio** (`altezze.punteggio`, vince il più alto).
 - **Tentativi.** Ogni piano concede 3 tentativi (`FloorAttempts.MAX`), che si
   ripristinano al piano successivo: un piano è una prova autonoma e quello che
   è costato il precedente non pesa sul seguente.
-- **Dilemmi "Preferiresti".** 8 in tutta la partita (1 + 3 + 4), estratti a
+- **Dilemmi "Preferiresti".** 7 in tutta la partita (1 + 3 + 3), estratti a
   caso e senza ripetizioni dal catalogo, divisi per categoria. Ogni risposta è
   associata a un tratto nascosto — Coraggio, Curiosità o Avventura — che il
   giocatore non vede.
