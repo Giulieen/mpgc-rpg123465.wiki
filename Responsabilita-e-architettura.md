@@ -151,6 +151,27 @@ pausa proprio mentre il menu si disegna.
 `JavaFxSoundPlayer` è l'unica classe che conosce questi dettagli. Chi produce
 suoni vede solo `SoundPlayer`.
 
+### Perché `Sound` è rimasta una facciata statica
+
+`Sound` non è un residuo: è una scelta, e il compromesso è questo. Il suono si
+raggiunge da nove classi con cinquanta chiamate, spesso da dentro un gestore
+d'evento annidato. Farlo arrivare fin lì per costruttore significherebbe
+aggiungere un parametro a nove classi, portando le scene dei piani da sei a
+sette dipendenze e costringendo `FloorSceneFactory` a trasportarne una che non
+usa mai.
+
+Il guadagno sarebbe però soltanto formale, e il motivo si misura: otto di
+quelle nove classi importano JavaFX fra le dieci e le ventisette volte, quindi
+non si possono costruire in una prova automatica senza avviare il toolkit.
+Iniettare il servizio non le renderebbe testabili, perché l'ostacolo non è lo
+`static`: è JavaFX.
+
+La sostituibilità — il guadagno vero dell'inversione delle dipendenze — c'è
+già: la logica sta dietro `SoundPlayer`, e `Sound.use(...)` installa un'altra
+implementazione. È così che `SoundTest` verifica gli effetti con un
+`FakeSoundPlayer`, senza motore multimediale e senza dipendere dall'ordine
+delle prove, perché ripristina il servizio originale al termine di ciascuna.
+
 ## Convenzioni di codice
 
 - **Identificatori in inglese, commenti e testi in italiano.** L'unica
@@ -178,9 +199,14 @@ suoni vede solo `SoundPlayer`.
   lunghezza mediana è di 6 righe: l'86% sta entro le venti, uno solo supera le
   sessanta. Le classi della vista sono lunghe, ma perché contengono molti
   metodi brevi, non metodi lunghi.
-- **Pochi argomenti, con una deroga dichiarata.** Nessun costruttore supera i
-  tre parametri e nessun metodo di `model`, `controller` o `persistence` ne ha
-  più di due. Quindici metodi della sola vista li superano, e sono tutti
+- **Pochi argomenti, con due deroghe dichiarate.** Cinquantasette costruttori
+  su sessantatré stanno entro i tre parametri, e nessun metodo di `model`,
+  `controller` o `persistence` ne ha più di due. Le sei eccezioni sono le scene
+  dei piani, che ne ricevono da quattro a sei: una scena è il punto in cui un
+  piano si compone, e riceve il contenuto, il controller, il catalogo delle
+  domande, l'archivio dei record e i due gesti che la collegano al resto del
+  gioco — salvare e uscire. Raggrupparli in un oggetto unico nasconderebbe
+  quali dipendenze servono davvero a quel piano, senza toglierne nessuna. Quindici metodi della sola vista li superano, e sono tutti
   posizionamenti grafici: là i quattro numeri di una dimensione e di un punto
   restano sciolti, come JavaFX stessa li tratta in `setPrefSize` e nei
   costruttori delle forme. Il raggruppamento dei dati correlati — il *data
