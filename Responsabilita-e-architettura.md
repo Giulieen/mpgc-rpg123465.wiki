@@ -36,8 +36,9 @@ conosce la serratura senza sapere come appare, `BridgeRoute` e
 Questo è il motivo per cui le regole della prova dei Topi sono verificate da
 34 test (`RatMazeControllerTest` e `RatMazeTest`) che girano senza far partire
 alcuna interfaccia, ed è anche ciò che rende realistica un'estensione ad altri
-dispositivi: una versione web o mobile riscriverebbe i 32 file di `view` e
-riuserebbe gli altri 55.
+dispositivi: una versione web o mobile dovrebbe riscrivere i 32 file di `view`,
+mentre gran parte delle altre 55 classi — quelle che non dipendono dal toolkit
+grafico — sarebbe riutilizzabile.
 
 I due conteggi non coincidono perché contano insiemi diversi: 55 sono le
 classi fuori da `view`, 57 quelle che non importano JavaFX. La differenza sta
@@ -138,7 +139,7 @@ modo diverso invece di cercare una via unica.
 
 | | Formato | Meccanismo JavaFX | Perché |
 | --- | --- | --- | --- |
-| Effetti legati a un gesto | WAV PCM | `AudioClip` | Un WAV non va decodificato e l'intero suono sta in memoria: parte senza ritardo percepibile, che è ciò che serve quando risponde a un tasto |
+| Effetti legati a un gesto | WAV PCM | `AudioClip` | Il PCM non richiede la decompressione dei formati compressi e l'intero suono sta in memoria: parte senza ritardo percepibile, che è ciò che serve quando risponde a un tasto |
 | Ambienti e tracce lunghe | MP3 | `MediaPlayer` | Riproduce mentre legge: per una traccia di minuti sarebbe uno spreco tenerla tutta in memoria, e qualche millisecondo all'avvio non si nota |
 
 La distinzione è nata da un problema reale su macOS, dove gli effetti in MP3
@@ -153,24 +154,21 @@ suoni vede solo `SoundPlayer`.
 
 ### Perché `Sound` è rimasta una facciata statica
 
-`Sound` non è un residuo: è una scelta, e il compromesso è questo. Il suono si
-raggiunge da nove classi con cinquanta chiamate, spesso da dentro un gestore
-d'evento annidato. Farlo arrivare fin lì per costruttore significherebbe
-aggiungere un parametro a nove classi, portando le scene dei piani da sei a
-sette dipendenze e costringendo `FloorSceneFactory` a trasportarne una che non
-usa mai.
+L'astrazione è `SoundPlayer`, l'implementazione JavaFX è `JavaFxSoundPlayer`, e
+`Sound` è la facciata che vi delega. La sostituibilità resta: `Sound.use(...)`
+installa un'altra implementazione, ed è così che `SoundTest` verifica gli
+effetti con un `FakeSoundPlayer`, senza motore multimediale e ripristinando il
+servizio originale al termine di ciascuna prova.
 
-Il guadagno sarebbe però soltanto formale, e il motivo si misura: otto di
-quelle nove classi importano JavaFX fra le dieci e le ventisette volte, quindi
-non si possono costruire in una prova automatica senza avviare il toolkit.
-Iniettare il servizio non le renderebbe testabili, perché l'ostacolo non è lo
-`static`: è JavaFX.
+Il suono si raggiunge da nove classi con cinquanta chiamate, spesso da dentro
+un gestore d'evento annidato: iniettarlo per costruttore aggiungerebbe un
+parametro a nove classi e costringerebbe `FloorSceneFactory` a trasportarne uno
+che non usa. Va inoltre osservato che otto di quelle nove classi importano
+JavaFX e non si possono comunque costruire in una prova automatica senza
+avviare il toolkit.
 
-La sostituibilità — il guadagno vero dell'inversione delle dipendenze — c'è
-già: la logica sta dietro `SoundPlayer`, e `Sound.use(...)` installa un'altra
-implementazione. È così che `SoundTest` verifica gli effetti con un
-`FakeSoundPlayer`, senza motore multimediale e senza dipendere dall'ordine
-delle prove, perché ripristina il servizio originale al termine di ciascuna.
+È quindi un compromesso consapevole fra l'iniezione completa e la comodità
+d'uso, non un esempio di inversione delle dipendenze applicata fino in fondo.
 
 ## Convenzioni di codice
 
@@ -195,20 +193,20 @@ delle prove, perché ripristina il servizio originale al termine di ciascuna.
 - **Validazione nei costruttori.** Gli oggetti non esistono in uno stato non
   valido: parametri nulli o fuori intervallo sollevano
   `IllegalArgumentException` alla costruzione.
-- **Metodi corti, che fanno una cosa sola.** Sui 463 metodi del progetto la
-  lunghezza mediana è di 6 righe: l'86% sta entro le venti, uno solo supera le
-  sessanta. Le classi della vista sono lunghe, ma perché contengono molti
-  metodi brevi, non metodi lunghi.
-- **Pochi argomenti, con due deroghe dichiarate.** Cinquantasette costruttori
-  su sessantatré stanno entro i tre parametri, e nessun metodo di `model`,
-  `controller` o `persistence` ne ha più di due. Le sei eccezioni sono le scene
-  dei piani, che ne ricevono da quattro a sei: una scena è il punto in cui un
-  piano si compone, e riceve il contenuto, il controller, il catalogo delle
-  domande, l'archivio dei record e i due gesti che la collegano al resto del
-  gioco — salvare e uscire. Raggrupparli in un oggetto unico nasconderebbe
-  quali dipendenze servono davvero a quel piano, senza toglierne nessuna. Quindici metodi della sola vista li superano, e sono tutti
-  posizionamenti grafici: là i quattro numeri di una dimensione e di un punto
-  restano sciolti, come JavaFX stessa li tratta in `setPrefSize` e nei
+- **Metodi corti, che fanno una cosa sola.** La quasi totalità dei metodi sta
+  entro una ventina di righe. Le classi della vista sono lunghe, ma perché
+  contengono molti metodi brevi, non metodi lunghi.
+- **Pochi argomenti, con deroghe dichiarate.** Cinquantotto costruttori su
+  sessantaquattro stanno entro i tre parametri, e nessun metodo di `model`,
+  `controller` o `persistence` ne ha più di due. Le sei eccezioni sono le
+  quattro scene dei piani, `FloorSceneFactory` e `GameSave`. Una scena è il
+  punto in cui un piano si compone, e riceve il contenuto, il controller, il
+  catalogo delle domande, l'archivio dei record e i due gesti che la collegano
+  al resto del gioco — salvare e uscire: raggrupparli in un oggetto unico
+  nasconderebbe quali dipendenze servono davvero a quel piano, senza toglierne
+  nessuna. I pochi metodi che superano i tre parametri stanno nella vista e
+  sono posizionamenti grafici: là i quattro numeri di una dimensione e di un
+  punto restano sciolti, come JavaFX stessa li tratta in `setPrefSize` e nei
   costruttori delle forme. Il raggruppamento dei dati correlati — il *data
   clumping* del Clean Code — è stato applicato dove i valori sono un'entità del
   dominio: `GridPosition` sostituisce riga e colonna nel labirinto, `BridgeSpec`

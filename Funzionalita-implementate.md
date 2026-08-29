@@ -57,8 +57,8 @@ Record conservato: **tempo impiegato** (`buio.tempo`, vince il più basso).
 La traversata di un abisso su ponti sospesi. Il giocatore sceglie fra tre ponti,
 ognuno con un proprio ritmo e una propria tolleranza, e mantiene l'equilibrio
 rispondendo alle frecce che compaiono mentre avanza. Quando il percorso cede
-bisogna cambiare ponte entro un tempo limite. Quattro dilemmi scandiscono la
-salita.
+bisogna cambiare ponte entro un tempo limite. Tre dilemmi scandiscono la
+traversata.
 
 Record conservato: **punteggio** (`altezze.punteggio`, vince il più alto).
 

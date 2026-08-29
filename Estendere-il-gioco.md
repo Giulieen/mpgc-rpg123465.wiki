@@ -7,8 +7,8 @@ per farlo.
 ## Aggiungere un piano alla Torre
 
 Servono tre passaggi. I primi due aggiungono file nuovi; il terzo aggiunge due
-righe ai due punti di registrazione previsti, senza modificare il codice dei
-piani già presenti né quello che li mostra.
+righe ai punti di registrazione previsti, senza intervenire sul codice dei
+piani già presenti né su quello che li mostra.
 
 **1. Il contenuto.** Un record che implementa `FloorContent`, nel proprio
 sottopackage di `model.floors`:
@@ -35,9 +35,10 @@ register(MirrorHall.class, hall -> List.of(new MirrorHallScene(hall, controller)
 
 `FloorSceneFactory` tiene un elenco di abbinamenti contenuto → scene invece di
 una catena di controlli sul tipo: il metodo che lo consulta,
-`scenesFor(FloorContent)`, resta invariato. Il resto del gioco — `Tower`,
-`GameEngine`, `SceneFlow`, la barra di stato, i tentativi, il salvataggio —
-funziona senza modifiche, perché nessuno di questi conosce i piani concreti.
+`scenesFor(FloorContent)`, resta invariato. Aggiungere un piano richiede quindi
+la nuova logica, la relativa scena e le due registrazioni, senza intervenire
+sulla logica dei piani esistenti: `Tower`, `GameEngine`, `SceneFlow`, la barra
+di stato, i tentativi e il salvataggio non conoscono i piani concreti.
 
 ## Aggiungere dilemmi o una categoria
 
@@ -74,10 +75,12 @@ sola `import javafx`**.
 Restano indipendenti dal toolkit grafico il dominio, il motore, il controller,
 la persistenza, il catalogo delle domande e — soprattutto — le regole delle tre
 prove: `RatMazeController`, `CombinationLockState`, `BridgeRoute`,
-`ArrowChallenge`. Una versione web o mobile riscriverebbe i 32 file della
-vista e riuserebbe gli altri 55 così come sono. I due numeri contano insiemi
-diversi — 55 le classi fuori da `view`, 57 quelle senza JavaFX — come spiegato
-in [Responsabilità e architettura](Responsabilita-e-architettura).
+`ArrowChallenge`. Una versione web o mobile dovrebbe riscrivere i 32 file della
+vista, mentre gran parte delle altre 55 classi sarebbe riutilizzabile: la
+separazione riduce la quantità di codice legato alla tecnologia grafica. I due
+numeri contano insiemi diversi — 55 le classi fuori da `view`, 57 quelle senza
+JavaFX — come spiegato in
+[Responsabilità e architettura](Responsabilita-e-architettura).
 
 I due confini da rispettare, se si aggiunge codice, sono:
 

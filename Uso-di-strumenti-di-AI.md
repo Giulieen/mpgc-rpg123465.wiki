@@ -101,7 +101,7 @@ d'esame e con gli argomenti del corso. Le correzioni concordate:
   tecniche sono stati verificati uno per uno.
 
 Ogni modifica è stata verificata ricompilando il progetto ed eseguendo la
-suite di test, rimasta verde (**302 test**).
+suite di test, rimasta verde (**305 test**).
 
 ## Cosa non è stato delegato
 

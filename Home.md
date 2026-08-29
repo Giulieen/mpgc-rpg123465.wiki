@@ -27,13 +27,25 @@ L'ambito è descritto in
 
 ## Come eseguire
 
+Su macOS e Linux:
+
 ```bash
 ./gradlew build
 ./gradlew run
 ```
 
-Su Windows `gradlew.bat` al posto di `./gradlew`. **Sempre il wrapper, mai un
-Gradle installato sul computer**: è il wrapper a garantire la versione giusta.
+Su Windows:
+
+```bash
+gradlew.bat build
+gradlew.bat run
+```
+
+**Usare sempre il Gradle Wrapper incluso nel repository**, non un Gradle
+installato sul computer: è il wrapper a procurare la versione di Gradle
+prevista dal progetto e il JDK con cui va compilato. Le versioni precedenti a
+Gradle 9 possono fallire prima ancora che i controlli del progetto vengano
+eseguiti, con un errore che non indica la causa reale.
 
 L'unico prerequisito è un JDK fra la 21 e la 25, che serve solo ad avviare il
 wrapper. Tutto il resto se lo procura Gradle: la propria distribuzione, JavaFX
@@ -48,8 +60,8 @@ la toolchain di compilazione.
 | | |
 | --- | --- |
 | Classi e interfacce (`src/main`) | 87 |
-| Classi in `src/test` | 31: 26 di test e 5 di supporto (i *fake* e `TestTowers`) |
-| Test automatici | 302, tutti superati nell'ultima esecuzione |
+| Classi in `src/test` | 32: 27 di test e 5 di supporto (i *fake* e `TestTowers`) |
+| Test automatici | 305, tutti superati nell'ultima esecuzione |
 | Classi indipendenti da JavaFX | 57 su 87 |
 | Piani della Torre | 3 |
 | Profili raggiungibili | 7 |
